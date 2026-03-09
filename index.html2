@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TR ProzessWerk | Automatisierung für Handwerksbetriebe</title>
+  <meta
+    name="description"
+    content="TR ProzessWerk automatisiert operative Abläufe in Handwerksbetrieben – von Anfrage bis Ausführung."
+  />
+  <script async src="https://tally.so/widgets/embed.js"></script>
+
+  <style>
+    :root {
+      --bg: #08111d;
+      --bg-soft: #0d1828;
+      --surface: rgba(255,255,255,0.04);
+      --surface-strong: rgba(255,255,255,0.06);
+      --line: rgba(255,255,255,0.09);
+      --text: #f4f7fb;
+      --muted: #aeb9c9;
+      --gold: #d7a54a;
+      --gold-2: #efc46f;
+      --blue: #8bc7ff;
+      --max: 1180px;
+      --radius: 24px;
+      --shadow: 0 24px 60px rgba(0,0,0,.32);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(215,165,74,.16), transparent 16%),
+        radial-gradient(circle at 10% 0%, rgba(139,199,255,.11), transparent 20%),
+        linear-gradient(180deg, var(--bg) 0%, #040913 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(8,17,29,.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .95rem;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #241805;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.06;
+    }
+
+    .brand-copy span:last-child {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .menu a {
+      color: var(--muted);
+      font-weight: 600;
+      transition: .2s ease;
+    }
+
+    .menu a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.28rem;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: #241805;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      box-shadow: 0 12px 28px rgba(215,165,74,.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.03);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 6.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .48rem .82rem;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 800;
+      color: #f5d99f;
+      border: 1px solid rgba(215,165,74,.22);
+      background: rgba(215,165,74,.10);
+      margin-bottom: 1.1rem;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.7rem, 6.2vw, 5.5rem);
+      line-height: .98;
+      letter-spacing: -1.6px;
+      max-width: 11.5ch;
+    }
+
+    .lead {
+      margin: 0 0 1.6rem;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .proofs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: .96rem;
+    }
+
+    .hero-panel,
+    .card,
+    .feature,
+    .cta-box,
+    .contact-box,
+    .trust-band {
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      padding: 1.3rem;
+      overflow: hidden;
+    }
+
+    .panel-kicker,
+    .section-kicker {
+      display: inline-block;
+      margin-bottom: .65rem;
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+    }
+
+    .panel-title {
+      margin: 0 0 1rem;
+      font-size: 1.45rem;
+      line-height: 1.15;
+    }
+
+    .panel-list {
+      display: grid;
+      gap: .75rem;
+    }
+
+    .panel-item {
+      padding: .95rem 1rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+      color: var(--muted);
+    }
+
+    .panel-metrics {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .8rem;
+    }
+
+    .metric {
+      padding: .95rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--text);
+      margin-bottom: .12rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-head {
+      max-width: 800px;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 .7rem;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.06;
+      letter-spacing: -.9px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .trust-band {
+      padding: 1.1rem 1.2rem;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .trust-item {
+      color: var(--muted);
+      font-size: .96rem;
+      font-weight: 600;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card,
+    .feature,
+    .contact-box {
+      padding: 1.45rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      margin-bottom: .8rem;
+      padding: .3rem .68rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 800;
+      color: #f3d79c;
+      background: rgba(215,165,74,.10);
+      border: 1px solid rgba(215,165,74,.18);
+    }
+
+    .card h3,
+    .feature h3,
+    .contact-box h3 {
+      margin: 0 0 .55rem;
+      font-size: 1.14rem;
+    }
+
+    .card p,
+    .feature p,
+    .contact-box p,
+    .contact-box li {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .problem-grid .feature {
+      min-height: 100%;
+    }
+
+    .why-grid .feature strong,
+    .steps .card strong {
+      display: inline-block;
+      margin-bottom: .55rem;
+      color: var(--blue);
+      font-size: .83rem;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+    }
+
+    .cta-box {
+      padding: 2.8rem;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      margin: 0 0 .8rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.07;
+    }
+
+    .cta-box p {
+      max-width: 760px;
+      margin: 0 auto 1.2rem;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .contact-list {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .contact-list li + li {
+      margin-top: .55rem;
+    }
+
+    .big-cta {
+      margin-top: 1rem;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .contact-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      h1 {
+        max-width: 100%;
+      }
+
+      .hero {
+        padding-top: 5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#start" class="brand">
+        <div class="brand-mark">TR</div>
+        <div class="brand-copy">
+          <span>TR ProzessWerk</span>
+          <span>Automatisierung für Handwerksbetriebe</span>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#probleme">Probleme</a>
+        <a href="#warum">Warum wir</a>
+        <a href="#prozess">Prozess</a>
+        <a href="#kontakt">Kontakt</a>
+        <a
+          href="#"
+          class="btn btn-primary"
+          data-tally-open="jaQNbl"
+          data-tally-emoji-text="👋"
+        >
+          Bedarfsanalyse starten
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="start">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Spezialisiert auf operative Abläufe im Handwerk</span>
+          <h1>Weniger Verwaltungsaufwand. Mehr Struktur im Betrieb.</h1>
+          <p class="lead">
+            TR ProzessWerk automatisiert Anfragebearbeitung, Angebotsprozesse,
+            Terminabstimmung und interne Übergaben in Handwerksbetrieben —
+            damit im Tagesgeschäft weniger liegen bleibt und Abläufe sauberer funktionieren.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="#"
+              class="btn btn-primary"
+              data-tally-open="jaQNbl"
+              data-tally-emoji-text="👋"
+            >
+              Kostenloses Erstgespräch
+            </a>
+            <a href="#leistungen" class="btn btn-secondary">Leistungen ansehen</a>
+          </div>
+
+          <div class="proofs">
+            <span>✓ Für SHK, Elektrik, Dachdecker, Gala-Bau & ähnliche Betriebe</span>
+            <span>✓ Analyse bis Umsetzung</span>
+            <span>✓ Fokus auf echte Entlastung im Alltag</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <span class="panel-kicker">Typische Ausgangslage</span>
+          <h2 class="panel-title">
+            Zeit geht im Handwerk oft nicht auf der Baustelle verloren —
+            sondern zwischen Anfrage, Angebot und Abstimmung.
+          </h2>
+
+          <div class="panel-list">
+            <div class="panel-item">Anfragen kommen rein, werden aber nicht schnell genug bearbeitet.</div>
+            <div class="panel-item">Angebote sind raus, doch Nachfassprozesse fehlen oder laufen unsauber.</div>
+            <div class="panel-item">Infos gehen zwischen Büro, Projektleitung und Ausführung verloren.</div>
+            <div class="panel-item">Bestehende Tools laufen nebeneinander statt miteinander.</div>
+          </div>
+
+          <div class="panel-metrics">
+            <div class="metric">
+              <strong>Klarer</strong>
+              <span>strukturierte Abläufe</span>
+            </div>
+            <div class="metric">
+              <strong>Schneller</strong>
+              <span>weniger manuelle Schritte</span>
+            </div>
+            <div class="metric">
+              <strong>Sauberer</strong>
+              <span>bessere Übergaben</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="trust-band">
+          <div class="trust-grid">
+            <div class="trust-item">Für Handwerksbetriebe mit wachsendem Verwaltungsaufwand</div>
+            <div class="trust-item">Prozessorientiert statt tool-orientiert</div>
+            <div class="trust-item">Praxisnahe Lösungen ohne Technik-Theater</div>
+            <div class="trust-item">Mit Blick auf Wirkung im Tagesgeschäft</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leistungen">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Leistungen</span>
+          <h2>Automatisierung dort, wo im Handwerk täglich Reibung entsteht</h2>
+          <p>
+            Keine unnötige Komplexität. Sondern klare Automationen für wiederkehrende
+            Abläufe, die Zeit, Übersicht und Verbindlichkeit im Betrieb verbessern.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Anfragen</span>
+            <h3>Lead- & Anfrageprozesse</h3>
+            <p>Leads erfassen, priorisieren und automatisch an die richtige Stelle weiterleiten.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Angebote</span>
+            <h3>Angebots- & Follow-up-Prozesse</h3>
+            <p>Statuslogik, Erinnerungen und Nachfassstrecken, damit Angebote nicht versanden.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Termine</span>
+            <h3>Termin- & Einsatzkommunikation</h3>
+            <p>Bestätigungen, Erinnerungen und interne Benachrichtigungen für bessere Planbarkeit.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Übergaben</span>
+            <h3>Interne Prozessübergaben</h3>
+            <p>Saubere Informationsflüsse zwischen Büro, Bauleitung und Ausführung.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Systeme</span>
+            <h3>Tool- & CRM-Anbindungen</h3>
+            <p>Bestehende Systeme sinnvoll verbinden, damit Daten nicht doppelt gepflegt werden.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Umsetzung</span>
+            <h3>Analyse, Konzeption, Einführung</h3>
+            <p>Von der Ist-Aufnahme bis zur Einführung im Alltag — verständlich und umsetzbar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="probleme">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Typische Probleme</span>
+          <h2>Wo in Handwerksbetrieben am häufigsten Zeit verloren geht</h2>
+          <p>
+            Oft sind es nicht die großen strategischen Themen, sondern die kleinen
+            wiederkehrenden Abläufe, die täglich Reibung erzeugen.
+          </p>
+        </div>
+
+        <div class="grid-2 problem-grid">
+          <div class="feature">
+            <h3>Zu langsame Reaktion auf neue Anfragen</h3>
+            <p>Kundenanfragen bleiben liegen, werden uneinheitlich bearbeitet oder gehen im Tagesgeschäft unter.</p>
+          </div>
+
+          <div class="feature">
+            <h3>Fehlende Nachverfolgung von Angeboten</h3>
+            <p>Angebote werden verschickt, aber es gibt keinen sauberen Follow-up-Prozess mit Übersicht.</p>
+          </div>
+
+          <div class="feature">
+            <h3>Informationsverlust zwischen Büro und Baustelle</h3>
+            <p>Wichtige Infos werden mündlich weitergegeben, doppelt erfasst oder zu spät weitergeleitet.</p>
+          </div>
+
+          <div class="feature">
+            <h3>Zu viele manuelle Zwischenschritte</h3>
+            <p>Wiederkehrende Aufgaben werden jeden Tag neu angestoßen, obwohl sie standardisierbar wären.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="warum">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Warum TR ProzessWerk</span>
+          <h2>Keine Tech-Spielerei. Sondern Abläufe, die im Alltag wirklich funktionieren.</h2>
+          <p>
+            Wir bauen keine unnötigen Digitallösungen. Wir verbessern die Prozesse,
+            die in Handwerksbetrieben jeden Tag Zeit, Übersicht und Marge kosten.
+          </p>
+        </div>
+
+        <div class="grid-3 why-grid">
+          <div class="feature">
+            <strong>Handwerksnah</strong>
+            <h3>Verständliche Lösungen</h3>
+            <p>Klare Sprache, klarer Nutzen und Automationen, die zu realen Abläufen im Betrieb passen.</p>
+          </div>
+
+          <div class="feature">
+            <strong>Prozessorientiert</strong>
+            <h3>Nicht nur Tools verbinden</h3>
+            <p>Wir denken vom Ablauf her: Wer macht was, wann, mit welchen Informationen und in welchem Status.</p>
+          </div>
+
+          <div class="feature">
+            <strong>Umsetzungsstark</strong>
+            <h3>Von Analyse bis Alltag</h3>
+            <p>Wir begleiten nicht nur die Idee, sondern sorgen dafür, dass die Lösung im Betrieb wirklich genutzt wird.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prozess" class="steps">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Projektablauf</span>
+          <h2>So läuft die Zusammenarbeit ab</h2>
+          <p>Strukturiert, fokussiert und mit klarem Blick auf den Hebel im Tagesgeschäft.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <strong>Schritt 01</strong>
+            <h3>Ist-Aufnahme</h3>
+            <p>Wir identifizieren manuelle Doppelarbeit, Engpässe und Stellen, an denen Informationen hängen bleiben.</p>
+          </article>
+
+          <article class="card">
+            <strong>Schritt 02</strong>
+            <h3>Prozessdesign</h3>
+            <p>Sie erhalten eine verständliche Lösungsskizze mit klaren Abläufen, Zuständigkeiten und Automationen.</p>
+          </article>
+
+          <article class="card">
+            <strong>Schritt 03</strong>
+            <h3>Einführung im Betrieb</h3>
+            <p>Wir setzen um, testen gemeinsam und sorgen dafür, dass die Lösung im Alltag stabil funktioniert.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <h2>Prozessoptimierung für Handwerksbetriebe, die operativ sauber wachsen wollen</h2>
+          <p>
+            Wenn in Ihrem Betrieb zwischen Anfrage, Angebot und Ausführung zu viel hängen bleibt,
+            prüfen wir gemeinsam, welche Automationen den größten Hebel bringen.
+          </p>
+          <a
+            href="#"
+            class="btn btn-primary"
+            data-tally-open="jaQNbl"
+            data-tally-emoji-text="👋"
+          >
+            Bedarfsanalyse starten
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Kontakt</span>
+          <h2>Erstgespräch für Handwerksbetriebe</h2>
+          <p>
+            In einer kurzen Bedarfsanalyse prüfen wir, wo in Ihrem Betrieb aktuell die größten
+            Reibungsverluste entstehen — und welche Automationen den größten Nutzen stiften.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Wofür wir oft angefragt werden</h3>
+            <ul class="contact-list">
+              <li>Anfragen sauber erfassen und priorisieren</li>
+              <li>Angebotsstatus und Follow-up-Prozesse aufbauen</li>
+              <li>Termin- und Einsatzkommunikation vereinfachen</li>
+              <li>Interne Übergaben zwischen Büro und Baustelle strukturieren</li>
+              <li>Bestehende Tools sinnvoll miteinander verbinden</li>
+            </ul>
+
+            <p style="margin-top:1rem;">
+              <strong style="color: var(--text);">TR ProzessWerk</strong><br />
+              Automatisierung für Handwerksbetriebe
+            </p>
+          </div>
+
+          <div class="contact-box">
+            <h3>Bedarfsanalyse starten</h3>
+            <p>
+              Klicken Sie auf den Button und öffnen Sie direkt das Tally-Formular
+              für Ihre Projektanfrage.
+            </p>
+
+            <div class="big-cta">
+              <a
+                href="#"
+                class="btn btn-primary"
+                data-tally-open="jaQNbl"
+                data-tally-emoji-text="👋"
+              >
+                Jetzt Anfrage starten
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> TR ProzessWerk</div>
+      <div>Automatisierung für Handwerksbetriebe</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
